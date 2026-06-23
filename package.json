@@ -1,0 +1,24 @@
+{
+  "name": "skippy-mcp-app",
+  "private": true,
+  "packageManager": "pnpm@8.10.2",
+  "scripts": {
+    "dev": "set -a; [ -f .env.local ] && . ./.env.local; set +a; pnpm --filter @skippy/web dev",
+    "dev:web": "set -a; [ -f .env.local ] && . ./.env.local; set +a; pnpm --filter @skippy/web dev",
+    "dev:mcp": "set -a; [ -f .env.local ] && . ./.env.local; set +a; pnpm --filter @skippy/mcp-app dev",
+    "dev:all": "set -a; [ -f .env.local ] && . ./.env.local; set +a; pnpm --parallel --filter @skippy/web --filter @skippy/mcp-app dev",
+    "build": "set -a; [ -f .env.local ] && . ./.env.local; set +a; pnpm --filter @skippy/web build",
+    "build:mcp": "set -a; [ -f .env.local ] && . ./.env.local; set +a; pnpm --filter @skippy/mcp-app build",
+    "typecheck": "pnpm -r typecheck",
+    "convex:dev": "convex dev",
+    "convex:codegen": "convex codegen",
+    "sync:google": "bash scripts/sync-google-sources.sh",
+    "connector:prompt": "node scripts/connector-ingestion-prompt.mjs",
+    "import:writing-samples": "set -a; [ -f .env.local ] && . ./.env.local; set +a; node scripts/import-writing-samples.mjs",
+    "preview:imessages": "bash scripts/preview-imessages.sh"
+  },
+  "devDependencies": {
+    "convex": "^1.39.1",
+    "typescript": "^6.0.3"
+  }
+}
